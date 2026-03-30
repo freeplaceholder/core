@@ -105,6 +105,69 @@ function avatarPlaceholderSvg(size, bg) {
   return placeholderSvg(size, size, bg);
 }
 
+// src/types.ts
+var DEFAULT_SNIPPET_WIDTH = 1200;
+var DEFAULT_SNIPPET_HEIGHT = 630;
+
+// src/snippet-url.ts
+function setIfDefined3(params, key, value, defaultValue) {
+  if (value === void 0 || value === defaultValue) return;
+  params.set(key, String(value));
+}
+function setSnippetTextParam(params, key, value) {
+  if (value === void 0 || value === "") return;
+  params.set(key, value);
+}
+function snippetPath(format) {
+  if (format === "png") return "/snippet";
+  return `/snippet.${format === "jpeg" ? "jpeg" : format}`;
+}
+function snippetUrl(options) {
+  const { baseUrl } = getConfig();
+  const format = options.format ?? "png";
+  const path = snippetPath(format);
+  const params = new URLSearchParams();
+  if (options.width !== void 0 && options.width !== DEFAULT_SNIPPET_WIDTH) {
+    params.set("width", String(options.width));
+  }
+  if (options.height !== void 0 && options.height !== DEFAULT_SNIPPET_HEIGHT) {
+    params.set("height", String(options.height));
+  }
+  setSnippetTextParam(params, "title", options.title);
+  setSnippetTextParam(params, "subtitle", options.subtitle);
+  setSnippetTextParam(params, "cta", options.cta);
+  setSnippetTextParam(params, "logo", options.logo);
+  setIfDefined3(params, "bg", options.bg);
+  setIfDefined3(params, "gradient", options.gradient);
+  setIfDefined3(params, "from", options.from);
+  setIfDefined3(params, "via", options.via);
+  setIfDefined3(params, "to", options.to);
+  setIfDefined3(params, "text-color", options["text-color"]);
+  if (options["text-size"] !== void 0) params.set("text-size", String(options["text-size"]));
+  setIfDefined3(params, "text-align", options["text-align"], "center");
+  setIfDefined3(params, "text-transform", options["text-transform"], "none");
+  setIfDefined3(params, "text-decoration", options["text-decoration"], "none");
+  setIfDefined3(params, "letter-spacing", options["letter-spacing"]);
+  setIfDefined3(params, "font-weight", options["font-weight"]);
+  if (options.opacity !== void 0 && options.opacity !== 100) params.set("opacity", String(options.opacity));
+  if (options.grayscale) params.set("grayscale", "true");
+  if (options.blur !== void 0 && options.blur > 0) params.set("blur", String(options.blur));
+  if (options.brightness !== void 0 && options.brightness !== 100) params.set("brightness", String(options.brightness));
+  if (options.contrast !== void 0 && options.contrast !== 100) params.set("contrast", String(options.contrast));
+  if (options["hue-rotate"] !== void 0 && options["hue-rotate"] > 0) params.set("hue-rotate", String(options["hue-rotate"]));
+  if (options.invert) params.set("invert", "true");
+  if (options.saturate !== void 0 && options.saturate !== 100) params.set("saturate", String(options.saturate));
+  if (options.sepia) params.set("sepia", "true");
+  if (options.border !== void 0 && options.border > 0) params.set("border", String(options.border));
+  setIfDefined3(params, "border-color", options["border-color"]);
+  setIfDefined3(params, "border-style", options["border-style"], "solid");
+  if (options.rounded !== void 0 && options.rounded !== 0 && options.rounded !== "none") {
+    params.set("rounded", String(options.rounded));
+  }
+  const qs = params.toString();
+  return `${baseUrl}${path}${qs ? `?${qs}` : ""}`;
+}
+
 // src/props.ts
 function toPlaceholderOptions(props) {
   return {
@@ -169,12 +232,15 @@ function toAvatarOptions(props) {
   };
 }
 export {
+  DEFAULT_SNIPPET_HEIGHT,
+  DEFAULT_SNIPPET_WIDTH,
   avatarPlaceholderSvg,
   avatarUrl,
   configure,
   getConfig,
   placeholderSvg,
   placeholderUrl,
+  snippetUrl,
   toAvatarOptions,
   toPlaceholderOptions
 };

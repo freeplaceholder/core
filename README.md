@@ -25,13 +25,16 @@ pnpm add https://github.com/freeplaceholder/core
 ## Quick Start
 
 ```typescript
-import { placeholderUrl, avatarUrl } from "@freeplaceholder/core";
+import { avatarUrl, placeholderUrl, snippetUrl } from "@freeplaceholder/core";
 
 const imgSrc = placeholderUrl({ width: 600, height: 400 });
 // => "https://freeplaceholder.com/600x400"
 
 const avatarSrc = avatarUrl({ name: "John Doe" });
 // => "https://freeplaceholder.com/avatar/John%20Doe"
+
+const ogSrc = snippetUrl({ title: "Hello", subtitle: "World", cta: "Learn more" });
+// => "https://freeplaceholder.com/snippet?title=Hello&subtitle=World&cta=Learn+more"
 ```
 
 ## API Reference
@@ -94,6 +97,30 @@ placeholderUrl({
 | `saturate`     | `number`      | No       | —       | Saturation 0–200 (100 = normal)                                              |
 | `sepia`        | `boolean`     | No       | —       | Sepia tone filter                                                           |
 | `rounded`      | `Rounded \| number` | No  | —       | Border radius: none, sm, md, lg, xl, 2xl, 3xl, full, or px                  |
+
+### `snippetUrl(options)`
+
+Builds a **snippet** (Open Graph–style) image URL. Defaults to **1200×630** and **PNG**; path is `/snippet` or `/snippet.{fmt}` for non-PNG formats. Accepts `title`, `subtitle`, `cta`, and `logo` (public HTTPS URL to a PNG, JPEG, GIF, or WebP), plus the same styling properties as `placeholderUrl` except `text` and required `width`/`height`.
+
+```typescript
+import { snippetUrl } from "@freeplaceholder/core";
+
+snippetUrl({
+  title: "Ship faster",
+  subtitle: "API-first placeholders",
+  cta: "Read the docs",
+  format: "png",
+  bg: "0f172a",
+  "text-color": "f8fafc",
+});
+// => "https://freeplaceholder.com/snippet?title=Ship+faster&subtitle=API-first+placeholders&cta=Read+the+docs&bg=0f172a&text-color=f8fafc"
+```
+
+Constants `DEFAULT_SNIPPET_WIDTH` (1200) and `DEFAULT_SNIPPET_HEIGHT` (630) are exported for use in your own layouts.
+
+#### `SnippetOptions`
+
+Extends `PlaceholderOptions` with optional `width` and `height` (defaults above), optional `title`, `subtitle`, `cta`, and `logo`, and **omits** required `width` / `height` / `text` from the base type in favor of those optional fields.
 
 ### `avatarUrl(options)`
 

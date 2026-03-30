@@ -38,6 +38,17 @@ interface PlaceholderOptions {
     "border-style"?: BorderStyle;
     rounded?: Rounded | number;
 }
+declare const DEFAULT_SNIPPET_WIDTH = 1200;
+declare const DEFAULT_SNIPPET_HEIGHT = 630;
+type SnippetOptions = Omit<PlaceholderOptions, "width" | "height" | "text"> & {
+    width?: number;
+    height?: number;
+    title?: string;
+    subtitle?: string;
+    cta?: string;
+    /** Public HTTPS URL of a raster logo (PNG, JPEG, GIF, or WebP). */
+    logo?: string;
+};
 interface AvatarOptions {
     name: string;
     size?: number;
@@ -82,6 +93,8 @@ declare function placeholderUrl(options: PlaceholderOptions): string;
  */
 declare function placeholderSvg(width: number, height: number, bg?: string): string;
 declare function avatarPlaceholderSvg(size: number, bg?: string): string;
+
+declare function snippetUrl(options: SnippetOptions): string;
 
 /**
  * CamelCase props for Placeholder components across all frameworks.
@@ -156,4 +169,4 @@ declare function toPlaceholderOptions(props: PlaceholderComponentProps): Placeho
 /** Convert camelCase component props to the kebab-case AvatarOptions expected by avatarUrl(). */
 declare function toAvatarOptions(props: AvatarComponentProps): AvatarOptions;
 
-export { type AvatarComponentProps, type AvatarOptions, type BorderStyle, type FontWeight, type FreePlaceholderConfig, type GradientDirection, type ImageFormat, type LetterSpacing, type PlaceholderComponentProps, type PlaceholderOptions, type Rounded, type TextAlign, type TextDecoration, type TextTransform, avatarPlaceholderSvg, avatarUrl, configure, getConfig, placeholderSvg, placeholderUrl, toAvatarOptions, toPlaceholderOptions };
+export { type AvatarComponentProps, type AvatarOptions, type BorderStyle, DEFAULT_SNIPPET_HEIGHT, DEFAULT_SNIPPET_WIDTH, type FontWeight, type FreePlaceholderConfig, type GradientDirection, type ImageFormat, type LetterSpacing, type PlaceholderComponentProps, type PlaceholderOptions, type Rounded, type SnippetOptions, type TextAlign, type TextDecoration, type TextTransform, avatarPlaceholderSvg, avatarUrl, configure, getConfig, placeholderSvg, placeholderUrl, snippetUrl, toAvatarOptions, toPlaceholderOptions };

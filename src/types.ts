@@ -80,6 +80,19 @@ export interface PlaceholderOptions {
   rounded?: Rounded | number;
 }
 
+export const DEFAULT_SNIPPET_WIDTH = 1200;
+export const DEFAULT_SNIPPET_HEIGHT = 630;
+
+export type SnippetOptions = Omit<PlaceholderOptions, "width" | "height" | "text"> & {
+  width?: number;
+  height?: number;
+  title?: string;
+  subtitle?: string;
+  cta?: string;
+  /** Public HTTPS URL of a raster logo (PNG, JPEG, GIF, or WebP). */
+  logo?: string;
+};
+
 export interface AvatarOptions {
   name: string;
   size?: number;
